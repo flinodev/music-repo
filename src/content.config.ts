@@ -34,7 +34,7 @@ const blog = defineCollection({
         .array(
           z.object({
             ref: z.string(), // "Proverbios 18:10"
-            texto: z.string().optional(), // el versículo en Reina-Valera 1960
+            texto: z.string().optional(), // el versículo en Reina-Valera 1909
           })
         )
         .default([]),
