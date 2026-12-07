@@ -97,7 +97,7 @@ import "@pagefind/default-ui/css/ui.css";
           </svg>
         </div>
         <p class="empty-text">
-          Escribe para buscar artículos, tutoriales e ideas...
+          Escribe para buscar himnos, letras, temas o citas bíblicas...
         </p>
       </div>
     </div>
@@ -230,8 +230,8 @@ import "@pagefind/default-ui/css/ui.css";
       if (import.meta.env.DEV) {
         container.innerHTML = `
           <div class="bg-muted/75 rounded-lg p-4 space-y-3 border border-accent/10">
-            <p class="text-sm"><strong>⚠ DEV mode</strong> — Build the project first to enable search.</p>
-            <code class="block bg-black text-white text-xs px-3 py-2 rounded-lg font-mono">pnpm run build</code>
+            <p class="text-sm"><strong>⚠ Modo desarrollo</strong> — El buscador solo funciona sobre el sitio compilado. Genera el build y sírvelo para probarlo.</p>
+            <code class="block bg-black text-white text-xs px-3 py-2 rounded-lg font-mono">npm run build && npx serve .vercel/output/static</code>
           </div>`;
         return; // Don't try to load Pagefind in dev mode
       }
