@@ -9,6 +9,11 @@ keywords:
   - 'letra acto inolvidable grupo legislador moisés'
   - 'acto inolvidable iece'
 composer: "Grupo Legislador Moisés"
+citas:
+  - ref: "Lucas 22:19"
+    texto: "Esto es mi cuerpo, que por vosotros es dado: haced esto en memoria de mí."
+  - ref: "Mateo 26:28"
+    texto: "Porque esto es mi sangre del nuevo pacto, la cual es derramada por muchos para remisión de los pecados."
 tags:
   - Santa Cena
   - IECE

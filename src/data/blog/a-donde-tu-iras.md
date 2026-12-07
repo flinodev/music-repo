@@ -9,6 +9,11 @@ keywords:
   - 'letra a donde tu iras grupo hadoram'
   - 'a donde tu iras iece'
 composer: "Grupo Hadoram"
+citas:
+  - ref: "Mateo 25:46"
+    texto: "E irán éstos al tormento eterno, y los justos a la vida eterna."
+  - ref: "Hebreos 9:27"
+    texto: "Y de la manera que está establecido a los hombres que mueran una vez, y después el juicio."
 tags:
   - Evangelismo
   - IECE
