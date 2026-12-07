@@ -30,6 +30,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   interpretes: "Intérpretes",
   archives: "Archivo",
   search: "Buscar",
+  indice: "Índice A–Z",
 };
 
 export const formatPathSegmentLabel = (segment: string, locale?: string) => {

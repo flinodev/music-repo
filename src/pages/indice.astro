@@ -1,0 +1,220 @@
+---
+// Índice alfabético de todos los himnos, en una sola página: la lista de
+// /posts va por fecha y paginada, y aquí se busca "por nombre".
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import postFilter from "@/utils/postFilter";
+import { getPath } from "@/utils/getPath";
+import { SITE } from "@/config";
+
+const posts = (await getCollection("blog")).filter(postFilter);
+
+// Clave de orden: sin signos de apertura (¿ ¡ « ") ni acentos, para que
+// "¿A dónde iré?" vaya en la A y "Él me salvó" en la E. La ñ se conserva.
+const sortKey = (title: string) =>
+  title
+    .replace(/^[^\p{L}\p{N}]+/u, "")
+    .normalize("NFD")
+    .replace(/(?!̃)\p{M}/gu, "") // quita acentos y diéresis, deja la tilde de la ñ
+    .normalize("NFC");
+
+const himnos = posts
+  .map(({ id, filePath, data }) => ({
+    title: data.title,
+    composer: data.composer,
+    href: getPath(id, filePath),
+    key: sortKey(data.title),
+  }))
+  .sort((a, b) => a.key.localeCompare(b.key, "es", { sensitivity: "base" }));
+
+const LETRAS = [..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"];
+const letraDe = (key: string) => {
+  const c = key.charAt(0).toLocaleUpperCase("es");
+  return LETRAS.includes(c) ? c : "#";
+};
+
+const grupos = new Map<string, typeof himnos>();
+for (const h of himnos) {
+  const l = letraDe(h.key);
+  grupos.set(l, [...(grupos.get(l) ?? []), h]);
+}
+const letrasConHimnos = [...LETRAS, "#"].filter(l => grupos.has(l));
+const anchor = (l: string) => `letra-${l === "#" ? "otros" : l.toLowerCase()}`;
+---
+
+<Layout
+  title={`Índice A–Z | ${SITE.title}`}
+  description="Índice alfabético de todos los himnos de music~repo, con su intérprete."
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-12">
+    <div class="indice-hero">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        <span class="glow-text">Índice A–Z</span>
+      </h1>
+      <p class="mt-3 max-w-lg text-foreground/70 italic">
+        Todos los himnos por orden alfabético.
+      </p>
+      <div class="mt-4 flex items-center gap-2">
+        <span class="hero-badge">{himnos.length} himnos</span>
+      </div>
+    </div>
+
+    <!-- Barra de letras: salta a cada sección; las letras sin himnos van apagadas -->
+    <nav aria-label="Letras" class="letras-nav">
+      {
+        [...LETRAS, ...(grupos.has("#") ? ["#"] : [])].map(l =>
+          grupos.has(l) ? (
+            <a href={`#${anchor(l)}`} class="letra">
+              {l}
+            </a>
+          ) : (
+            <span class="letra letra-vacia" aria-hidden="true">
+              {l}
+            </span>
+          )
+        )
+      }
+    </nav>
+
+    {
+      letrasConHimnos.map(l => (
+        <section id={anchor(l)} class="letra-seccion" aria-labelledby={`${anchor(l)}-h`}>
+          <h2 id={`${anchor(l)}-h`} class="letra-titulo">
+            {l}
+          </h2>
+          <ul class="himnos-lista">
+            {grupos.get(l)!.map(h => (
+              <li>
+                <a href={h.href} class="himno-link group">
+                  <span class="himno-titulo">{h.title}</span>
+                  {h.composer && <span class="himno-composer">{h.composer}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .indice-hero {
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    margin-bottom: 1.5rem;
+    background: color-mix(in srgb, var(--color-foreground) 3%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  @media (min-width: 640px) {
+    .indice-hero {
+      padding: 3rem;
+    }
+  }
+
+  .glow-text {
+    background: linear-gradient(135deg, var(--color-foreground), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
+  }
+
+  /* Barra de letras, fija arriba al hacer scroll */
+  .letras-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-background) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 6%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .letra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-cartograph), monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    transition: background 0.2s ease;
+  }
+  a.letra:hover {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  .letra-vacia {
+    color: var(--color-foreground);
+    opacity: 0.2;
+  }
+
+  .letra-seccion {
+    /* Que la barra fija no tape el título al saltar a la letra */
+    scroll-margin-top: 5.5rem;
+    margin-bottom: 2rem;
+  }
+  .letra-titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
+  }
+
+  .himnos-lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem 2rem;
+  }
+  @media (min-width: 768px) {
+    .himnos-lista {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .himno-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    transition: background 0.2s ease;
+  }
+  .himno-link:hover {
+    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  }
+  .himno-titulo {
+    font-weight: 600;
+  }
+  .himno-link:hover .himno-titulo {
+    color: var(--color-accent);
+  }
+  .himno-composer {
+    font-size: 0.8rem;
+    opacity: 0.55;
+  }
+</style>
