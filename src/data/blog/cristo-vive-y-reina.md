@@ -7,6 +7,11 @@ keywords:
   - 'cristo vive y reina letra'
   - 'letra cristo vive y reina grupo elim'
 composer: "Grupo Elim"
+citas:
+  - ref: "Lucas 24:5-6"
+    texto: "¿Por qué buscáis entre los muertos al que vive? No está aquí, mas ha resucitado."
+  - ref: "Mateo 28:7"
+    texto: "E id presto, decid a sus discípulos que ha resucitado de los muertos."
 pubDatetime: 2026-03-31T10:00:00Z
 tags:
   - Resurrección
