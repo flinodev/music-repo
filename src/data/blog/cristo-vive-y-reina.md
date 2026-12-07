@@ -1,8 +1,8 @@
 ---
 title: "Cristo vive y reina"
 seoTitle: 'Cristo vive y reina — Letra | Grupo Elim'
-description: Mujeres, ¿porqué buscáis a vuestro Maestro entre los muertos?... ¡Cristo vive y reina!
-seoDescription: 'Letra completa de "Cristo vive y reina" (Grupo Elim): «Mujeres, ¿porqué buscáis a vuestro Maestro entre los muertos?... ¡Cristo vive y reina!…»'
+description: Mujeres, ¿por qué buscáis a vuestro Maestro entre los muertos?... ¡Cristo vive y reina!
+seoDescription: 'Letra completa de "Cristo vive y reina" (Grupo Elim): «Mujeres, ¿por qué buscáis a vuestro Maestro entre los muertos?... ¡Cristo vive y reina!…»'
 keywords:
   - 'cristo vive y reina letra'
   - 'letra cristo vive y reina grupo elim'
@@ -33,15 +33,15 @@ draft: false
 Cristo vive y reina   
 
 I   
-Mujeres, ¿porqué buscáis  
+Mujeres, ¿por qué buscáis  
 a vuestro Maestro entre los muertos?  
 Y vuestro corazón triste se encuentra?   
-Varones, ¿porque lloráis por vuestro maestro?  
+Varones, ¿por qué lloráis por vuestro maestro?  
 a quién tanto amó vuestro corazón  
-El que a enfermos sanó y al ciego vista dió  
+El que a enfermos sanó y al ciego vista dio  
 Con vosotros el pan partió  
 Y alzando sus ojos a Dios por vosotros oró  
-Ya no le busqueís más en la tumba ya no está  
+Ya no le busquéis más en la tumba ya no está  
 Con poder, gloria y victoria Cristo se levantó  
 Id las nuevas anunciad, ¡El Maestro hoy vivo está!  
 En sus manos sus heridas por vosotros él sufrió  
@@ -49,7 +49,7 @@ El buen Jesús
 ¡Cristo vive y reina!  
 
 II  
-No hay porqué dudar más   
+No hay por qué dudar más   
 Que Cristo nos muestra de su gran potencia    
 Pues nuestro corazón siente su diestra  
 Ahora nos tocará dar nuevas de gozo  
