@@ -1,13 +1,13 @@
 ---
-title: "¿A dónde tu iras?"
-seoTitle: '¿A dónde tu iras? — Letra | Grupo Hadoram'
-description: ¿Has pensado en qué será de tu vida? ¿A donde tú iras después de muerto? ... Reflexiona amigo mío aún es tiempo.
+title: "¿A dónde tú irás?"
+seoTitle: '¿A dónde tú irás? — Letra | Grupo Hadoram'
+description: ¿Has pensado en qué será de tu vida? ¿A dónde tú irás después de muerto? ... Reflexiona amigo mío aún es tiempo.
 pubDatetime: 2026-04-01T20:50:00Z
-seoDescription: 'Letra completa de "¿A dónde tu iras?" (Grupo Hadoram): «¿Has pensado en qué será de tu vida? ¿A donde tú iras después de muerto? ... Reflexiona amigo mío…»'
+seoDescription: 'Letra completa de "¿A dónde tú irás?" (Grupo Hadoram): «¿Has pensado en qué será de tu vida? ¿A dónde tú irás después de muerto? ... Reflexiona amigo mío…»'
 keywords:
-  - 'a dónde tu iras letra'
-  - 'letra a dónde tu iras grupo hadoram'
-  - 'a dónde tu iras iece'
+  - 'a donde tu iras letra'
+  - 'letra a donde tu iras grupo hadoram'
+  - 'a donde tu iras iece'
 composer: "Grupo Hadoram"
 tags:
   - Evangelismo
@@ -49,7 +49,7 @@ draft: false
   
 I  
 ¿Has pensado en qué será de tu vida?  
-¿A donde tú iras después de muerto?  
+¿A dónde tú irás después de muerto?  
 Te diré que hay dos lugares  
 Y a uno de ellos entrarás  
 El cielo de mi Dios o al fuego eterno  
@@ -67,7 +67,7 @@ Con Cristo reinarás
 Y en el cielo vivirás la eternidad
 Si en tu vida hiciste el mal, en caminos de maldad  
 Te alejaste del amor de Jesucristo  
-Al infierno tú iras, sufrir que cruel será  
+Al infierno tú irás, sufrir que cruel será  
 Por no dejar el mundo y sus placeres  
   
 CORO II  
