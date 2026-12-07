@@ -28,11 +28,13 @@ export default defineConfig({
   // las URLs sin slash: se fija "never" para que canonical, sitemap y Vercel
   // apunten todos a la misma variante.
   trailingSlash: "never",
-  // Intérpretes renombrados: la URL vieja ya estaba indexada.
+  // URLs viejas que ya estaban indexadas (intérpretes renombrados, duplicados).
   redirects: {
     "/interpretes/araceli-castillo-moreno": "/interpretes/araceli-castillo",
     "/interpretes/conjunto-instrumental-phinnes":
       "/interpretes/conjunto-musico-vocal-phinnes",
+    // Himno duplicado: se quedó la versión con metadatos completos.
+    "/posts/al-amor-de-jesus": "/posts/el-amor-de-jesus",
   },
   adapter: vercel({
     webAnalytics: {
