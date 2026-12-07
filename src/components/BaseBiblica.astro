@@ -1,0 +1,115 @@
+---
+// "Base bíblica" del himno: los pasajes del campo `citas` del frontmatter, como
+// chips en el encabezado para no quitarle protagonismo a la letra. Al hacer
+// clic en uno se despliega su versículo debajo.
+// Los versículos están en el HTML aunque estén plegados (se ocultan por CSS),
+// así que Pagefind los indexa igual: el encabezado está dentro de
+// <main data-pagefind-body>. Va fuera del <article>, así que no sale en el PDF.
+type Props = {
+  citas: { ref: string; texto?: string }[];
+};
+
+const { citas } = Astro.props;
+const id = (i: number) => `cita-${i}`;
+---
+
+{
+  citas.length > 0 && (
+    <div class="base-biblica mt-4" data-base-biblica>
+      <div
+        class="flex flex-wrap justify-center gap-2"
+        role="group"
+        aria-label="Base bíblica"
+      >
+        {citas.map(({ ref, texto }, i) =>
+          texto ? (
+            <button
+              type="button"
+              class="cita-chip"
+              aria-expanded="false"
+              aria-controls={id(i)}
+              title="Ver versículo"
+            >
+              <svg
+                class="size-3.5 opacity-70"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              {ref}
+            </button>
+          ) : (
+            <span class="cita-chip">{ref}</span>
+          )
+        )}
+      </div>
+
+      {citas.map(
+        ({ ref, texto }, i) =>
+          texto && (
+            <blockquote
+              id={id(i)}
+              class="cita-panel mx-auto mt-3 hidden max-w-xl rounded-xl border border-accent/15 bg-accent/5 px-4 py-3 text-sm"
+            >
+              <p class="text-foreground/80 italic">«{texto}»</p>
+              <footer class="mt-1 font-cartograph text-xs text-accent">
+                {ref}
+              </footer>
+            </blockquote>
+          )
+      )}
+    </div>
+  )
+}
+
+<style>
+  .cita-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-accent) 20%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 5%, transparent);
+    padding: 0.25rem 0.75rem;
+    font-family: var(--font-cartograph), monospace;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    transition: all 200ms;
+  }
+  button.cita-chip {
+    cursor: pointer;
+  }
+  button.cita-chip:hover,
+  button.cita-chip[aria-expanded="true"] {
+    border-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  }
+</style>
+
+<script>
+  // Delegado en document: sobrevive a las navegaciones de View Transitions.
+  document.addEventListener("click", e => {
+    const chip = (e.target as HTMLElement).closest<HTMLButtonElement>(
+      "[data-base-biblica] button[aria-controls]"
+    );
+    if (!chip) return;
+    const root = chip.closest("[data-base-biblica]")!;
+    const opening = chip.getAttribute("aria-expanded") !== "true";
+    // Solo un versículo abierto a la vez.
+    root.querySelectorAll("button[aria-controls]").forEach(b => {
+      b.setAttribute("aria-expanded", "false");
+      document.getElementById(b.getAttribute("aria-controls")!)?.classList.add("hidden");
+    });
+    if (opening) {
+      chip.setAttribute("aria-expanded", "true");
+      document.getElementById(chip.getAttribute("aria-controls")!)?.classList.remove("hidden");
+    }
+  });
+</script>

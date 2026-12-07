@@ -9,6 +9,7 @@ import ShareLinks from "@/components/ShareLinks.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
 import GalleryEmbed from "@/components/GalleryEmbed.astro";
+import BaseBiblica from "@/components/BaseBiblica.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { extractLyrics } from "@/utils/extractLyrics";
@@ -36,6 +37,7 @@ const {
   seoDescription,
   keywords,
   composer,
+  citas,
 } = post.data;
 
 const { Content } = await render(post);
@@ -158,6 +160,9 @@ const nextPost =
             </div>
           )
         }
+
+        <!-- Base bíblica: chips con las citas; el versículo se despliega al clic -->
+        <BaseBiblica {citas} />
 
         <!-- Metadata row -->
         <div

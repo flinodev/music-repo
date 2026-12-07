@@ -26,6 +26,18 @@ const blog = defineCollection({
       seoDescription: z.string().optional(),
       keywords: z.array(z.string()).default([]), // términos de búsqueda (ej. "IECE", "Grupo Abdiel")
       composer: z.string().optional(), // grupo/autor, va al schema MusicComposition
+      // Pasajes bíblicos en los que se basa el himno. Se muestran como "Base
+      // bíblica" y, al estar en la página, Pagefind los indexa: buscar
+      // "torre fuerte" o "Proverbios 18" encuentra el himno aunque la letra no
+      // lo diga textual.
+      citas: z
+        .array(
+          z.object({
+            ref: z.string(), // "Proverbios 18:10"
+            texto: z.string().optional(), // el versículo en Reina-Valera 1960
+          })
+        )
+        .default([]),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       timezone: z.string().optional(),
